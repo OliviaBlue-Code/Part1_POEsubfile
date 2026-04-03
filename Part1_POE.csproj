@@ -43,7 +43,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Greeting.cs" />
+    <Compile Include="Ascii.cs" />
+    <Compile Include="GreetingandUserInteeraction.cs" />
+    <Compile Include="UserResponses.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
