@@ -12,6 +12,7 @@ namespace poePart1
     internal class Program
     {
         private string recordPath;
+        private string name; // Make 'name' a private instance field
 
         static void Main(string[] args)
         {
@@ -27,7 +28,7 @@ namespace poePart1
             gv.GetName();
 
             // Start the Chat
-            gv.Chat();
+            gv.Chat(gv.name); // Use the instance field 'name'
         }
 
         public Program()
@@ -36,6 +37,7 @@ namespace poePart1
             string path_directory = AppDomain.CurrentDomain.BaseDirectory;
             // audio file 
             recordPath = Path.Combine(path_directory, "C:\\Users\\Student\\source\\repos\\Part1_POE\\PTT-20260315-WA0023 (online-audio-converter.com).wav");
+            name = ""; // Initialize 'name'
         }
 
         public void PlayVoice()
@@ -78,13 +80,10 @@ jgs  '.||.'
 
             ResetColor();// returns it to normal
         }
-
         public void GetName()// rules for name
         {
             WriteLine("\n--- Security Verification ---");
             WriteLine("Please Enter Your Name:");
-
-            string name = ReadLine();
 
             while (true)
             {
@@ -117,7 +116,7 @@ jgs  '.||.'
             ResetColor();
         }
 
-        public void Chat()
+        public void Chat(string name)
         {
             string[] keywords = { "software", "web", "array", "oop", "debugging" };
             string[] response = {
@@ -134,7 +133,8 @@ jgs  '.||.'
                 WriteLine("\nAsk me about Software or Cybersecurity (Type 'exit' to quit):");
 
                 ForegroundColor = ConsoleColor.Magenta; // User Color
-                Write("User: ");
+                WriteLine($" {name}: ");
+
                 string question = ReadLine().ToLower();
                 ResetColor();
 
